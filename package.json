@@ -1,0 +1,17 @@
+{
+  "name": "campaign-manager-agent",
+  "version": "1.0.0",
+  "description": "AI-powered Marketing Campaign Manager Agent for B2C brands with MoEngage Merlin AI integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.0",
+    "openai": "^6.34.0"
+  }
+}

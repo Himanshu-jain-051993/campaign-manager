@@ -1,0 +1,78 @@
+{
+  "customerSegments": [
+    {
+      "id": "c_abandon_high",
+      "location": "Tier 1 Cities (Mumbai, Delhi, Bangalore)",
+      "ageBracket": "25-34",
+      "gender": "all",
+      "segmentTags": ["high_intent", "cart_abandoner", "gadget_lover"],
+      "lifecycle": "retained",
+      "language": "en",
+      "aov": 4500,
+      "purchaseFrequency": 21,
+      "topCategories": ["Smartphones", "Audio Accessories", "Wearables"],
+      "nps": 8,
+      "priceSensitivity": 0.4,
+      "cartItems": 2,
+      "fatigue": 0.3,
+      "loyaltyTier": "gold",
+      "points": 1200
+    },
+    {
+      "id": "c_dormant_deal",
+      "location": "Tier 2 & 3 Cities",
+      "ageBracket": "18-24",
+      "gender": "all",
+      "segmentTags": ["deal_seeker", "price_sensitive", "student"],
+      "lifecycle": "dormant",
+      "language": "hi",
+      "aov": 800,
+      "purchaseFrequency": 45,
+      "topCategories": ["Fast Fashion", "Footwear"],
+      "nps": 5,
+      "priceSensitivity": 0.85,
+      "cartItems": 0,
+      "fatigue": 0.1,
+      "loyaltyTier": "bronze",
+      "points": 50
+    },
+    {
+      "id": "c_premium_loyal",
+      "location": "South Mumbai, Gurugram, Indiranagar",
+      "ageBracket": "35-44",
+      "gender": "female",
+      "segmentTags": ["luxury_buyer", "brand_loyalist", "early_adopter"],
+      "lifecycle": "power_user",
+      "language": "en",
+      "aov": 12000,
+      "purchaseFrequency": 10,
+      "topCategories": ["Luxury Cosmetics", "Designer Wear", "Home Decor"],
+      "nps": 9,
+      "priceSensitivity": 0.1,
+      "cartItems": 1,
+      "fatigue": 0.5,
+      "loyaltyTier": "platinum",
+      "points": 15000
+    }
+  ],
+  "companyCatalogs": [
+    {
+      "brandName": "EComPlus India",
+      "quarterlyTarget": 800,
+      "currentSales": 420,
+      "maxDiscount": 35,
+      "overstock": ["Winter Jackets", "Last-Gen Smartwatches", "Air Purifiers"],
+      "newProducts": "Spring Summer Collection '26",
+      "bestChannel": "in_app"
+    },
+    {
+      "brandName": "FashionHub",
+      "quarterlyTarget": 300,
+      "currentSales": 280,
+      "maxDiscount": 50,
+      "overstock": ["Denim Jeans", "Graphic T-Shirts"],
+      "newProducts": "Sustainable Yoga Wear",
+      "bestChannel": "push"
+    }
+  ]
+}

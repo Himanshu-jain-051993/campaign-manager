@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Manager Agent — AI-Powered Marketing for B2C Brands</title>
+    <meta name="description" content="AI-powered marketing campaign manager agent for B2C brands. Analyzes customer, market, and company data to generate personalized omnichannel campaign strategies using MoEngage Merlin AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css?v=7">
+</head>
+<body>
+    <!-- Ambient background -->
+    <div class="ambient-bg" id="ambientBg"></div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsOverlay">
+        <div class="modal" id="settingsModal">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Settings
+                </h2>
+                <button class="modal-close" id="settingsClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="field-group">
+                    <label class="field-label">Google Gemini API Key (for Strategy)</label>
+                    <div class="api-key-row">
+                        <input type="password" class="field-input api-key-input" id="apiKeyInput" placeholder="Paste your Gemini API key here">
+                        <button class="btn-icon" id="toggleKeyVisibility" title="Toggle visibility">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label class="field-label">OpenAI API Key (for Research)</label>
+                    <div class="api-key-row">
+                        <input type="password" class="field-input api-key-input" id="openaiKeyInput" placeholder="Paste your OpenAI API key here">
+                        <button class="btn-icon" id="toggleOpenAIKeyVisibility" title="Toggle visibility">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>                <div class="field-group">
+                    <label class="field-label">Strategy Engine</label>
+                    <div class="toggle-group">
+                        <label class="toggle-option">
+                            <input type="radio" name="aiMode" value="gemini" id="modeGemini" checked>
+                            <span class="toggle-visual">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                Gemini
+                            </span>
+                        </label>
+                        <label class="toggle-option">
+                            <input type="radio" name="aiMode" value="openai" id="modeOpenAI">
+                            <span class="toggle-visual">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                                OpenAI
+                            </span>
+                        </label>
+                        <label class="toggle-option">
+                            <input type="radio" name="aiMode" value="local" id="modeLocal">
+                            <span class="toggle-visual">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                                Local
+                            </span>
+                        </label>
+                    </div>
+                </div>
+      <p class="field-hint">Local mode uses the built-in rule engine. Gemini AI mode produces richer, more nuanced strategies.</p>
+                </div>
+                <div class="api-status" id="apiStatus">
+                    <span class="status-dot offline"></span>
+                    <span class="status-text">No API key configured</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="settingsSave">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div class="modal-overlay" id="compareOverlay">
+        <div class="modal modal-wide" id="compareModal">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                    Strategy Comparison
+                </h2>
+                <button class="modal-close" id="compareClose">&times;</button>
+            </div>
+            <div class="modal-body" id="compareBody">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- XAI Deep Dive Modal -->
+    <div class="modal-overlay" id="xaiOverlay">
+        <div class="modal" id="xaiModal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="xaiModalTitle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    Decision Deep Dive
+                </h2>
+                <button class="modal-close" id="xaiClose">&times;</button>
+            </div>
+            <div class="modal-body" id="xaiBody" style="line-height:1.6; color:var(--text-secondary);">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <div class="nav-logo">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+                        <path d="M8 14L12 10L16 14L20 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 18L12 14L16 18L20 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+                        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <span class="nav-title">Campaign Agent</span>
+                <span class="nav-badge" id="aiBadge">LOCAL</span>
+            </div>
+            <div class="nav-steps" id="navSteps">
+                <button class="nav-step active" data-step="0">
+                    <span class="step-num">1</span><span class="step-label">Customer</span>
+                </button>
+                <div class="step-connector"></div>
+                <button class="nav-step" data-step="1">
+                    <span class="step-num">2</span><span class="step-label">Market</span>
+                </button>
+                <div class="step-connector"></div>
+                <button class="nav-step" data-step="2">
+                    <span class="step-num">3</span><span class="step-label">Company</span>
+                </button>
+                <div class="step-connector"></div>
+                <button class="nav-step" data-step="3">
+                    <span class="step-num">4</span><span class="step-label">Campaign</span>
+                </button>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-ghost" id="btnSavedStrategies" title="Saved strategies" style="display:none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <span id="savedCount">0</span> Saved
+                </button>
+                <button class="btn-ghost" id="btnSettings" title="Settings" style="display:none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></svg>
+                </button>
+                <button class="btn-ghost" id="btnReset" title="Reset all data">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 1 3.5 7.1"/><path d="M3 3v9h9"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Step 0: Customer Data -->
+        <section class="step-panel active" data-panel="0" id="panel0">
+            <div class="panel-header">
+                <div class="panel-icon customer-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div>
+                    <h1 class="panel-title">Customer Intelligence</h1>
+                    <p class="panel-subtitle">Review or define target audience. <span style="color:var(--accent-emerald)">Tip: Leave entirely blank to let the AI autonomously discover active segments from the CDP database.</span></p>
+                </div>
+            </div>
+            <div class="panel-grid">
+                <!-- Goal Card -->
+                <div class="card" id="goalCard" style="grid-column: 1 / -1;">
+                    <div class="card-header"><h2 class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Campaign Goal</h2></div>
+                    <div class="card-body">
+                        <div class="field-group">
+                            <label class="field-label">Primary Objective / Context</label>
+                            <textarea class="field-textarea" id="campaignGoal" rows="2" placeholder="e.g., 'We need to liquidate summer inventory quickly' or 'Launch new Diwali collection'"></textarea>
+                            <div class="quick-templates" style="margin-top:8px; display:flex; gap:8px;">
+                                <button class="btn-ghost" style="font-size:12px; padding:4px 8px;" onclick="document.getElementById('campaignGoal').value='Flash Sale Liquidation'">Flash Sale</button>
+                                <button class="btn-ghost" style="font-size:12px; padding:4px 8px;" onclick="document.getElementById('campaignGoal').value='New Collection Launch'">New Launch</button>
+                                <button class="btn-ghost" style="font-size:12px; padding:4px 8px;" onclick="document.getElementById('campaignGoal').value='Churn Prevention'">Churn Prevention</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demographics Card -->
+                <div class="card" id="demographicsCard">
+                    <div class="card-header"><h2 class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Demographics</h2></div>
+                    <div class="card-body">
+                        <div class="field-group">
+                            <label class="field-label">Location / City</label>
+                            <input type="text" class="field-input" id="custLocation" placeholder="e.g., Mumbai, Delhi NCR, Bangalore">
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Age Bracket</label>
+                                <select class="field-select" id="custAge"><option value="">Select</option><option value="18-24">18-24</option><option value="25-34">25-34</option><option value="35-44">35-44</option><option value="45-54">45-54</option><option value="55+">55+</option><option value="all">All Ages</option></select>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Gender</label>
+                                <select class="field-select" id="custGender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="all">All</option></select>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Segment Tags</label>
+                            <div class="tag-input-wrapper" id="segmentTags">
+                                <div class="tags-container" id="segmentTagsContainer"></div>
+                                <input type="text" class="tag-input" id="segmentTagInput" placeholder="Type & press Enter (e.g., high_value, deal_seeker)">
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Lifecycle Stage</label>
+                                <select class="field-select" id="custLifecycle"><option value="">Select</option><option value="new">New</option><option value="activated">Activated</option><option value="retained">Retained</option><option value="power_user">Power User</option><option value="dormant">Dormant</option><option value="churned">Churned</option></select>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Language</label>
+                                <select class="field-select" id="custLanguage"><option value="en">English</option><option value="hi">Hindi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="bn">Bengali</option><option value="mr">Marathi</option></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Purchase & Visit History Card -->
+                <div class="card" id="purchaseCard">
+                    <div class="card-header"><h2 class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Purchase & Visit History</h2></div>
+                    <div class="card-body">
+                        <div class="field-row">
+                            <div class="field-group"><label class="field-label">Avg Order Value (₹)</label><input type="number" class="field-input" id="custAOV" placeholder="e.g., 1500"></div>
+                            <div class="field-group">
+                                <label class="field-label">Recent Purchase History</label>
+                                <div style="display:flex; gap:8px;">
+                                    <select class="field-select" id="custPurchaseCat" style="flex:1;"><option value="">Any Category</option><option value="electronics">Electronics</option><option value="fashion">Fashion</option><option value="beauty">Beauty</option><option value="home">Home</option></select>
+                                    <input type="number" class="field-input" id="custLastPurchase" placeholder="< X months" style="flex:1;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Top Purchase Categories</label>
+                            <div class="tag-input-wrapper"><div class="tags-container" id="purchaseCatsContainer"></div><input type="text" class="tag-input" id="purchaseCatInput" placeholder="e.g., Electronics, Fashion, Beauty"></div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group"><label class="field-label">Min NPS Score</label><input type="number" class="field-input" id="custMinNPS" min="0" max="10" placeholder="0"></div>
+                            <div class="field-group"><label class="field-label">Max NPS Score</label><input type="number" class="field-input" id="custMaxNPS" min="0" max="10" placeholder="10"></div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- Behavioral Data Card -->
+                <div class="card" id="behavioralCard">
+                    <div class="card-header"><h2 class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Behavioral Signals</h2></div>
+                    <div class="card-body">
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Last App Open</label>
+                                <select class="field-select" id="custLastOpen">
+                                    <option value="">Select Range</option>
+                                    <option value="<1w">Less than 1 week</option>
+                                    <option value="<1m">Less than 1 month</option>
+                                    <option value="<2m">Less than 2 months</option>
+                                    <option value="<3m">Less than 3 months</option>
+                                    <option value=">3m">Greater than 3 months</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Preferred Visit Time</label>
+                                <select class="field-select" id="custVisitTime"><option value="">Select</option><option value="morning">Morning (6-12)</option><option value="afternoon">Afternoon (12-5)</option><option value="evening">Evening (5-9)</option><option value="night">Night (9-12)</option></select>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Opted-in Channels</label>
+                            <div class="checkbox-group" id="optedChannels">
+                                <label class="checkbox-label"><input type="checkbox" value="push" checked> <span class="channel-chip push">Push</span></label>
+                                <label class="checkbox-label"><input type="checkbox" value="email" checked> <span class="channel-chip email">Email</span></label>
+                                <label class="checkbox-label"><input type="checkbox" value="sms"> <span class="channel-chip sms">SMS</span></label>
+                                <label class="checkbox-label"><input type="checkbox" value="whatsapp"> <span class="channel-chip whatsapp">WhatsApp</span></label>
+                                <label class="checkbox-label"><input type="checkbox" value="in_app" checked> <span class="channel-chip in-app">In-App</span></label>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Recent Search Queries</label>
+                            <div class="tag-input-wrapper"><div class="tags-container" id="searchQueriesContainer"></div><input type="text" class="tag-input" id="searchQueryInput" placeholder="e.g., wireless earbuds, summer dresses"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="panel-footer">
+                <div></div>
+                <button class="btn-primary" id="btnToStep1">Continue to Market Data <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
+            </div>
+        </section>
+
+        <!-- Step 1: Market Data -->
+        <section class="step-panel" data-panel="1" id="panel1">
+            <div class="panel-header">
+                <div class="panel-icon market-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <div>
+                    <h1 class="panel-title">Market Intelligence</h1>
+                    <p class="panel-subtitle">Competitive landscape and context. <span style="color:var(--accent-emerald)">Leave blank for autonomous AI generation.</span></p>
+                </div>
+                <!-- AI Research Button -->
+                <button class="btn-research" id="btnResearch" title="Auto-research competitors using AI">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <span id="researchBtnText">AI Auto-Research</span>
+                    <div class="research-spinner" id="researchSpinner" style="display:none;"></div>
+                </button>
+            </div>
+            <!-- Research Results Banner -->
+            <div class="research-banner" id="researchBanner" style="display:none;">
+                <div class="research-banner-icon">🔍</div>
+                <div class="research-banner-content">
+                    <strong>AI Research Complete</strong>
+                    <p id="researchBannerText">Competitor data has been auto-filled based on OpenAI analysis.</p>
+
+                </div>
+                <button class="research-banner-close" id="researchBannerClose">&times;</button>
+            </div>
+            <div class="panel-grid">
+                <!-- Market Intelligence Card -->
+                <div class="card" style="grid-column: 1 / -1;">
+                    <div class="card-header"><h2 class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6"/><path d="M23 11h-6"/></svg>Market Variables</h2></div>
+                    <div class="card-body">
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Active Competitor Campaigns</label>
+                                <textarea class="field-textarea" id="compCampaigns" rows="2" placeholder="Describe ongoing competitor offers"></textarea>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Competitor Product/Feature Launches</label>
+                                <textarea class="field-textarea" id="compFeatures" rows="2" placeholder="Competitor new launches"></textarea>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Emerging Market Trends</label>
+                                <textarea class="field-textarea" id="marketTrends" rows="2" placeholder="Describe current trends"></textarea>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Government Regulations & Compliance</label>
+                                <textarea class="field-textarea" id="govRegulations" rows="2" placeholder="Relevant compliance or policy shifts"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Research Insights Card (hidden until research runs) -->
+                <div class="card card-ai" id="researchInsightsCard" style="display:none;">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            AI Research Insights
+                            <span class="ai-chip">OPENAI</span>
+                        </h2>
+                    </div>
+                    <div class="card-body" id="researchInsightsBody"></div>
+                    <div class="card-body" id="marketShareChartContainer" style="display:none; margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+                        <h3 style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">Market Share Snapshot</h3>
+                        <div id="marketShareBars"></div>
+                        <div id="marketShareSource" style="font-size:11px; color:var(--text-muted); margin-top:8px;"></div>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="panel-footer">
+                <button class="btn-secondary" id="btnBackTo0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg> Back</button>
+                <button class="btn-primary" id="btnToStep2">Continue to Company Data <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
+            </div>
+        </section>
+
+        <!-- Step 2: Company Data -->
+        <section class="step-panel" data-panel="2" id="panel2">
+            <div class="panel-header">
+                <div class="panel-icon company-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </div>
+                <div>
+                    <h1 class="panel-title">Company Data</h1>
+                    <p class="panel-subtitle">Internal catalog and targets. <span style="color:var(--accent-emerald)">Leave blank to pull active metrics from the mock database automatically.</span></p>
+                </div>
+            </div>
+            <div class="panel-grid">
+                <div class="card">
+                    <div class="card-header"><h2 class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Product Selection Filters</h2></div>
+                    <div class="card-body">
+                        <div class="field-group"><label class="field-label">Target Categories</label><div class="tag-input-wrapper"><div class="tags-container" id="newProductsContainer"></div><input type="text" class="tag-input" id="newProductsInput" placeholder="Products (e.g., Electronics, Winter Wear)"></div></div>
+                        <div class="field-group"><label class="field-label">Offer / Margin Constraints</label><textarea class="field-textarea" id="activeOffers" rows="2" placeholder="e.g., Only items available for >20% discount"></textarea></div>
+                        <div class="field-group"><label class="field-label">Inventory Targets</label><div class="tag-input-wrapper"><div class="tags-container" id="overstockContainer"></div><input type="text" class="tag-input" id="overstockInput" placeholder="Focus on Overstock or Clearance (e.g., Winter jackets)"></div></div>
+                        <div class="field-group"><label class="field-label">Exclusion Filters</label><div class="tag-input-wrapper"><div class="tags-container" id="oosContainer"></div><input type="text" class="tag-input" id="oosInput" placeholder="Products to avoid (e.g., Out of stock items, PS5 consoles)"></div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2 class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Sales Targets</h2></div>
+                    <div class="card-body">
+                        <div class="field-row">
+                            <div class="field-group"><label class="field-label">Quarterly Target (₹ Cr)</label><input type="number" class="field-input" id="quarterlyTarget" placeholder="e.g., 500"></div>
+                            <div class="field-group"><label class="field-label">Yearly Target (₹ Cr)</label><input type="number" class="field-input" id="yearlyTarget" placeholder="e.g., 2000"></div>
+                        </div>
+                        <div class="field-group"><label class="field-label">Max Discount per SKU (%)</label><input type="number" class="field-input" id="maxDiscount" min="0" max="100" placeholder="e.g., 40"></div>
+                        <div class="field-group" id="targetGapContainer" style="display:none;">
+                            <div class="target-gap-visual"><div class="gap-bar"><div class="gap-fill" id="gapFill"></div></div><p class="gap-text" id="gapText"></p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h2 class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Budget & Constraints</h2></div>
+                    <div class="card-body">
+                        <div class="field-row">
+                            <div class="field-group"><label class="field-label">Total Marketing Budget (₹ L)</label><input type="number" class="field-input" id="totalBudget" placeholder="e.g., 50"></div>
+                            <div class="field-group"><label class="field-label">Target ROAS (x)</label><input type="number" class="field-input" id="targetROAS" step="0.1" placeholder="e.g., 4.0"></div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group"><label class="field-label">Target CAC (₹)</label><input type="number" class="field-input" id="targetCAC" placeholder="e.g., 150"></div>
+                            <div class="field-group"><label class="field-label">Brand Name</label><input type="text" class="field-input" id="brandName" placeholder="e.g., Flipkart, Amazon, Nykaa"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-footer">
+                <button class="btn-secondary" id="btnBackTo1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg> Back</button>
+                <button class="btn-primary btn-generate" id="btnGenerate">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span id="generateBtnText">Generate Campaign Strategy</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 3: Generated Campaign Output -->
+        <section class="step-panel" data-panel="3" id="panel3">
+            <div class="panel-header">
+                <div class="panel-icon campaign-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div>
+                    <h1 class="panel-title">Campaign Strategy</h1>
+                    <p class="panel-subtitle" id="strategySubtitle">AI-generated campaign plan with MoEngage Merlin AI tool integration</p>
+                </div>
+            </div>
+            <!-- Loading State -->
+            <div class="generating-state" id="generatingState">
+                <div class="gen-spinner"><div class="spinner-ring"></div><div class="spinner-ring ring2"></div><div class="spinner-ring ring3"></div></div>
+                <h2 class="gen-title" id="genTitle">Generating Strategy with Gemini AI</h2>
+                <p class="gen-subtitle" id="genStatusText">Processing customer intelligence...</p>
+                <div class="gen-progress"><div class="gen-progress-bar" id="genProgressBar"></div></div>
+            </div>
+            <!-- Error State -->
+            <div class="error-state" id="errorState" style="display:none;">
+                <div class="error-icon">⚠️</div>
+                <h2 class="error-title" id="errorTitle">Generation Failed</h2>
+                <p class="error-message" id="errorMessage"></p>
+                <button class="btn-secondary" id="btnRetry">Try Again</button>
+            </div>
+            <!-- Results -->
+            <div class="results-container" id="resultsContainer" style="display:none;">
+                <!-- AI Source Badge -->
+                <div class="ai-source-badge" id="aiSourceBadge"></div>
+                <!-- Key Insights -->
+                <div class="insights-row" id="insightsRow" style="display:none;"></div>
+                <!-- Summary Cards -->
+                <div class="summary-row" id="summaryRow"></div>
+                <!-- Strategy Sections -->
+                <div class="strategy-section" id="segmentStrategy"></div>
+                <div class="strategy-section" id="productStrategy"></div>
+                <div class="strategy-section" id="offerStrategy"></div>
+                <div class="strategy-section" id="channelMixStrategy"></div>
+                <!-- Estimated Metrics (AI only) -->
+                <div class="strategy-section" id="metricsSection" style="display:none;"></div>
+                <!-- Risks (AI only) -->
+                <div class="strategy-section" id="risksSection" style="display:none;"></div>
+                <!-- 7-Day Schedule -->
+                <div class="schedule-section" id="scheduleSection"></div>
+                <!-- MoEngage Tool Inputs -->
+                <div id="moengageSection" style="margin-top:24px;"></div>
+
+                <!-- HITL / Refine Strategy -->
+                <div class="refine-section" id="refineSection" style="display:none;">
+                    <div class="refine-title">💬 Refine Strategy (Human-in-the-Loop)</div>
+                    <p style="font-size:12px; color:var(--text-secondary); margin-top:-6px;">Instruct the AI to modify this exact campaign schedule (e.g. 'Remove all Push notifications' or 'Make the tone more aggressive').</p>
+                    <div class="refine-input-row">
+                        <input type="text" id="refineInput" class="refine-input" placeholder="Enter refinement command..." />
+                        <button class="btn-refine" id="btnRefineSubmit">
+                            <span id="refineBtnText">Update</span>
+                            <div class="research-spinner" id="refineSpinner" style="display:none;"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guardrails Validation -->
+                <div class="guardrails-box">
+                    <strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Enterprise Guardrails Applied</strong>
+                    Checked against: Max 70% discount (10% electronics), fatigue limits (max 3 touches/week), DND hours adherence (no Push/SMS 9PM-9AM), and explicit return policies.
+                </div>
+            </div>
+            <div class="panel-footer" id="resultFooter" style="display:none;">
+                <div class="footer-left">
+                    <button class="btn-secondary" id="btnBackTo2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg> Modify Inputs</button>
+                    <button class="btn-secondary btn-save" id="btnSaveStrategy">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        Save for Comparison
+                    </button>
+                </div>
+                <div class="footer-right">
+                    <button class="btn-secondary" id="btnCompare" style="display:none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                        Compare Strategies
+                    </button>
+                    <button class="btn-primary" id="btnExport">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Export Strategy
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js?v=7"></script>
+</body>
+</html>

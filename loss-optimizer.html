@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesco Total Loss Optimization</title>
+<meta name="description" content="Shrinkage & waste hotspot analysis with a budget-constrained intervention optimizer for Tesco retail total loss.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-card: #16161f;
+    --bg-elevated: #1e1e2a;
+    --surface-1: rgba(255,255,255,0.03);
+    --surface-2: rgba(255,255,255,0.05);
+    --text-primary: #f0f0f5;
+    --text-secondary: #9494a8;
+    --text-tertiary: #6b6b80;
+    --accent-indigo: #6366f1;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --accent-cyan: #06b6d4;
+    --border-subtle: rgba(255,255,255,0.08);
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    padding: 32px 20px 80px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+header h1 {
+    font-size: 1.7rem;
+    margin: 0 0 4px;
+    background: linear-gradient(135deg, #6366f1, #06b6d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+header p { color: var(--text-secondary); margin: 0 0 28px; font-size: 0.92rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+}
+.card .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); margin-bottom: 6px; }
+.card .value { font-size: 1.5rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.card .sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+.badge.worsening { background: rgba(244,63,94,0.15); color: var(--accent-rose); }
+.badge.stable { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+.badge.improving { background: rgba(16,185,129,0.15); color: var(--accent-emerald); }
+
+section { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 22px; }
+section h2 { margin: 0 0 4px; font-size: 1.1rem; }
+section .desc { color: var(--text-secondary); font-size: 0.85rem; margin: 0 0 16px; }
+
+.loss-bars { display: flex; flex-direction: column; gap: 10px; }
+.loss-bar-row { display: grid; grid-template-columns: 160px 1fr 90px; align-items: center; gap: 10px; font-size: 0.82rem; }
+.loss-bar-track { background: var(--surface-1); border-radius: 6px; height: 10px; overflow: hidden; }
+.loss-bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan)); }
+.loss-bar-row .amt { text-align: right; font-family: 'JetBrains Mono', monospace; color: var(--text-secondary); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+th { color: var(--text-tertiary); text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.04em; }
+td.num, th.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+.table-scroll { overflow-x: auto; }
+tr:hover td { background: var(--surface-1); }
+.pill { padding: 1px 8px; border-radius: 999px; font-size: 0.72rem; background: var(--surface-2); color: var(--text-secondary); }
+
+.controls { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 18px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 0.75rem; color: var(--text-tertiary); }
+.field input {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 9px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    width: 160px;
+}
+button.run {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+button.run:disabled { opacity: 0.6; cursor: default; }
+.result-summary { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; }
+.result-summary div .rlabel { font-size: 0.72rem; color: var(--text-tertiary); text-transform: uppercase; }
+.result-summary div .rvalue { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; font-weight: 700; }
+.muted { color: var(--text-tertiary); font-size: 0.8rem; }
+.err { color: var(--accent-rose); font-size: 0.85rem; margin-top: 10px; }
+footer { text-align: center; color: var(--text-tertiary); font-size: 0.75rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+    <h1>Tesco Total Loss Optimization</h1>
+    <p>Shrinkage & waste hotspot analysis across stores/categories, with a budget-constrained intervention optimizer.</p>
+</header>
+
+<div class="cards" id="summaryCards"></div>
+
+<section>
+    <h2>Loss Breakdown by Type</h2>
+    <p class="desc">Company-wide loss value across the six loss categories tracked (theft, waste, damage, admin/process error, supplier discrepancy).</p>
+    <div class="loss-bars" id="lossBars"></div>
+</section>
+
+<section>
+    <h2>Priority Hotspots</h2>
+    <p class="desc">Store &times; category combinations ranked by a weighted score of value at risk, loss rate, and how recoverable the dominant loss type looks given current risk-factor coverage.</p>
+    <div class="table-scroll">
+        <table id="hotspotTable">
+            <thead>
+                <tr>
+                    <th>Store</th><th>Category</th><th>Dominant Loss</th>
+                    <th class="num">Loss (&pound;)</th><th class="num">Loss Rate</th><th class="num">Priority Score</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2>Budget-Constrained Optimizer</h2>
+    <p class="desc">Greedily allocates a loss-prevention budget across interventions (EAS tagging, CCTV analytics, LP staffing, dynamic markdown, cycle counting, training) to maximize expected annual loss reduction — re-evaluated against remaining loss after each pick so overlapping levers don't double-count.</p>
+    <div class="controls">
+        <div class="field">
+            <label for="budgetInput">Annual budget (&pound;)</label>
+            <input type="number" id="budgetInput" value="50000" min="1000" step="1000">
+        </div>
+        <button class="run" id="runBtn">Run Optimizer</button>
+    </div>
+    <div id="optimizeError" class="err"></div>
+    <div id="optimizeResult"></div>
+</section>
+
+<section>
+    <h2>Loss Trend Forecast</h2>
+    <p class="desc">Ordinary least-squares projection of monthly total loss for the next 3 periods.</p>
+    <div id="forecastBlock" class="muted">Loading…</div>
+</section>
+
+<footer>Total Loss Optimization Engine &middot; deterministic analytics, no external AI calls</footer>
+</div>
+
+<script>
+const fmtGBP = (n) => '£' + Number(n).toLocaleString('en-GB', { maximumFractionDigits: 0 });
+const fmtPct = (n) => (Number(n) * 100).toFixed(2) + '%';
+
+const LOSS_TYPE_LABELS = {
+    theft_external: 'External Theft',
+    theft_internal: 'Internal Theft',
+    waste_spoilage: 'Waste & Spoilage',
+    damage: 'Damage & Breakage',
+    admin_error: 'Admin / Process Error',
+    supplier_discrepancy: 'Supplier Discrepancy',
+};
+
+async function loadAnalysis() {
+    const res = await fetch('/api/loss/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+    });
+    const data = await res.json();
+    renderSummary(data.summary);
+    renderLossBars(data.summary);
+    renderHotspots(data.hotspots);
+}
+
+function renderSummary(summary) {
+    const cards = [
+        { label: 'Total Loss (annualized)', value: fmtGBP(summary.totalLoss) },
+        { label: 'Total Revenue', value: fmtGBP(summary.totalRevenue) },
+        { label: 'Loss Rate', value: fmtPct(summary.lossRate) },
+        { label: 'Top Loss Driver', value: LOSS_TYPE_LABELS[summary.topLossType] },
+    ];
+    document.getElementById('summaryCards').innerHTML = cards.map(c =>
+        `<div class="card"><div class="label">${c.label}</div><div class="value">${c.value}</div></div>`
+    ).join('');
+}
+
+function renderLossBars(summary) {
+    const entries = Object.entries(summary.lossByType).sort((a, b) => b[1] - a[1]);
+    const max = entries[0][1] || 1;
+    document.getElementById('lossBars').innerHTML = entries.map(([type, val]) => `
+        <div class="loss-bar-row">
+            <span>${LOSS_TYPE_LABELS[type]}</span>
+            <span class="loss-bar-track"><span class="loss-bar-fill" style="width:${(val / max * 100).toFixed(1)}%"></span></span>
+            <span class="amt">${fmtGBP(val)}</span>
+        </div>
+    `).join('');
+}
+
+function renderHotspots(hotspots) {
+    const tbody = document.querySelector('#hotspotTable tbody');
+    tbody.innerHTML = hotspots.map(h => `
+        <tr>
+            <td>${h.storeName}<br><span class="pill">${h.format} · ${h.region}</span></td>
+            <td>${h.category}</td>
+            <td>${LOSS_TYPE_LABELS[h.dominantType]}</td>
+            <td class="num">${fmtGBP(h.totalLoss)}</td>
+            <td class="num">${fmtPct(h.lossRate)}</td>
+            <td class="num">${h.priorityScore.toFixed(3)}</td>
+        </tr>
+    `).join('');
+}
+
+async function runOptimizer() {
+    const budgetInput = document.getElementById('budgetInput');
+    const errBox = document.getElementById('optimizeError');
+    const resultBox = document.getElementById('optimizeResult');
+    const btn = document.getElementById('runBtn');
+    errBox.textContent = '';
+    const budget = Number(budgetInput.value);
+    if (!budget || budget <= 0) {
+        errBox.textContent = 'Enter a positive budget.';
+        return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Running…';
+    try {
+        const res = await fetch('/api/loss/optimize', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ budget }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Optimizer failed.');
+
+        const rows = data.selections.map(s => `
+            <tr>
+                <td>${s.storeName}</td>
+                <td>${s.category}</td>
+                <td>${s.interventionName}</td>
+                <td class="num">${fmtGBP(s.cost)}</td>
+                <td class="num">${fmtGBP(s.expectedBenefit)}</td>
+                <td class="num">${s.roi.toFixed(2)}&times;</td>
+            </tr>
+        `).join('');
+
+        resultBox.innerHTML = `
+            <div class="result-summary">
+                <div><div class="rlabel">Selected Actions</div><div class="rvalue">${data.selections.length}</div></div>
+                <div><div class="rlabel">Budget Spent</div><div class="rvalue">${fmtGBP(data.totalCost)}</div></div>
+                <div><div class="rlabel">Expected Annual Reduction</div><div class="rvalue">${fmtGBP(data.totalBenefit)}</div></div>
+                <div><div class="rlabel">Overall ROI</div><div class="rvalue">${data.overallRoi.toFixed(2)}&times;</div></div>
+                <div><div class="rlabel">Budget Remaining</div><div class="rvalue">${fmtGBP(data.budgetRemaining)}</div></div>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Store</th><th>Category</th><th>Intervention</th><th class="num">Cost</th><th class="num">Expected Benefit</th><th class="num">ROI</th></tr></thead>
+                    <tbody>${rows || '<tr><td colspan="6" class="muted">No interventions fit within this budget.</td></tr>'}</tbody>
+                </table>
+            </div>
+        `;
+    } catch (e) {
+        errBox.textContent = e.message;
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Optimizer';
+    }
+}
+
+async function loadForecast() {
+    try {
+        const res = await fetch('/api/loss/forecast?periods=3');
+        const data = await res.json();
+        const block = document.getElementById('forecastBlock');
+        const rows = data.forecast.map((f, i) =>
+            `<div class="loss-bar-row"><span>Month +${i + 1}</span><span class="loss-bar-track"><span class="loss-bar-fill" style="width:100%;background:${data.trendDirection === 'worsening' ? 'var(--accent-rose)' : data.trendDirection === 'improving' ? 'var(--accent-emerald)' : 'var(--accent-amber)'}"></span></span><span class="amt">${fmtGBP(f.projectedLoss)}</span></div>`
+        ).join('');
+        block.innerHTML = `<p><span class="badge ${data.trendDirection}">${data.trendDirection.toUpperCase()}</span> trend, ~${fmtGBP(Math.abs(data.slope))}/month ${data.slope >= 0 ? 'increase' : 'decrease'}.</p><div class="loss-bars">${rows}</div>`;
+    } catch (e) {
+        document.getElementById('forecastBlock').textContent = 'Forecast unavailable: ' + e.message;
+    }
+}
+
+document.getElementById('runBtn').addEventListener('click', runOptimizer);
+loadAnalysis();
+loadForecast();
+</script>
+</body>
+</html>

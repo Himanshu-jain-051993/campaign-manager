@@ -10,6 +10,16 @@ const { GoogleGenerativeAI } = require('@google/generative-ai');
 const OpenAI = require('openai');
 require('dotenv').config();
 
+const {
+    computeHotspots,
+    prioritizeHotspots,
+    optimizeBudgetAllocation,
+    forecastLossTrend,
+    buildSummary,
+    INTERVENTIONS,
+} = require('./totalLossOptimizer');
+const tescoLossData = require('./tesco_loss_data.json');
+
 
 const app = express();
 const PORT = 3501;
@@ -496,6 +506,62 @@ Respond ONLY with the revised strategy in the exact same JSON format as the CURR
 
 app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// ============================================
+// API: Tesco Total Loss Optimization
+// ============================================
+
+app.get('/api/loss/data', (req, res) => {
+    res.json(tescoLossData);
+});
+
+app.post('/api/loss/analyze', (req, res) => {
+    try {
+        const stores = (req.body && req.body.stores) || tescoLossData.stores;
+        const weights = (req.body && req.body.weights) || undefined;
+        const hotspots = prioritizeHotspots(computeHotspots(stores), weights);
+        const summary = buildSummary(hotspots);
+        res.json({ hotspots, summary });
+    } catch (error) {
+        console.error('Loss Analyze Error:', error);
+        res.status(400).json({ error: error.message });
+    }
+});
+
+app.post('/api/loss/optimize', (req, res) => {
+    try {
+        const stores = (req.body && req.body.stores) || tescoLossData.stores;
+        const budget = Number(req.body && req.body.budget);
+        if (!budget || budget <= 0) {
+            return res.status(400).json({ error: 'A positive "budget" (GBP) is required.' });
+        }
+        const hotspots = prioritizeHotspots(computeHotspots(stores));
+        const result = optimizeBudgetAllocation(hotspots, budget, (req.body && req.body.options) || {});
+        res.json({
+            ...result,
+            interventions: INTERVENTIONS.map(({ id, name, targetLossTypes, costPerHotspot, description }) => ({
+                id,
+                name,
+                targetLossTypes,
+                costPerHotspot,
+                description,
+            })),
+        });
+    } catch (error) {
+        console.error('Loss Optimize Error:', error);
+        res.status(400).json({ error: error.message });
+    }
+});
+
+app.get('/api/loss/forecast', (req, res) => {
+    try {
+        const periodsAhead = Number(req.query.periods) || 3;
+        res.json(forecastLossTrend(tescoLossData.monthlyTrend, periodsAhead));
+    } catch (error) {
+        console.error('Loss Forecast Error:', error);
+        res.status(400).json({ error: error.message });
+    }
 });
 
 // ============================================

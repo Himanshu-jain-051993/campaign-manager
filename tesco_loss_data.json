@@ -1,0 +1,212 @@
+{
+  "stores": [
+    {
+      "storeId": "T-EXT-041",
+      "storeName": "Tesco Extra — Watford",
+      "format": "Extra",
+      "region": "South East",
+      "categories": [
+        {
+          "category": "Fresh Produce",
+          "revenue": 185000,
+          "shelfLifeDays": 4,
+          "lossByType": { "theft_external": 900, "theft_internal": 300, "waste_spoilage": 5200, "damage": 700, "admin_error": 400, "supplier_discrepancy": 300 },
+          "riskFactors": { "easCoverage": 0.1, "cctvCoverage": 0.6, "staffingIndex": 0.5, "footfallIndex": 0.9, "highValueFlag": false }
+        },
+        {
+          "category": "Meat, Fish & Poultry",
+          "revenue": 210000,
+          "shelfLifeDays": 3,
+          "lossByType": { "theft_external": 2100, "theft_internal": 600, "waste_spoilage": 4100, "damage": 300, "admin_error": 250, "supplier_discrepancy": 400 },
+          "riskFactors": { "easCoverage": 0.15, "cctvCoverage": 0.6, "staffingIndex": 0.5, "footfallIndex": 0.9, "highValueFlag": true }
+        },
+        {
+          "category": "Beers, Wines & Spirits",
+          "revenue": 260000,
+          "shelfLifeDays": 365,
+          "lossByType": { "theft_external": 7800, "theft_internal": 1200, "waste_spoilage": 100, "damage": 500, "admin_error": 300, "supplier_discrepancy": 600 },
+          "riskFactors": { "easCoverage": 0.2, "cctvCoverage": 0.65, "staffingIndex": 0.5, "footfallIndex": 0.85, "highValueFlag": true }
+        },
+        {
+          "category": "Health & Beauty",
+          "revenue": 140000,
+          "shelfLifeDays": 540,
+          "lossByType": { "theft_external": 6200, "theft_internal": 900, "waste_spoilage": 80, "damage": 150, "admin_error": 200, "supplier_discrepancy": 150 },
+          "riskFactors": { "easCoverage": 0.25, "cctvCoverage": 0.6, "staffingIndex": 0.5, "footfallIndex": 0.85, "highValueFlag": true }
+        },
+        {
+          "category": "General Merchandise & Electronics",
+          "revenue": 95000,
+          "shelfLifeDays": 720,
+          "lossByType": { "theft_external": 4800, "theft_internal": 700, "waste_spoilage": 0, "damage": 400, "admin_error": 300, "supplier_discrepancy": 200 },
+          "riskFactors": { "easCoverage": 0.35, "cctvCoverage": 0.7, "staffingIndex": 0.5, "footfallIndex": 0.7, "highValueFlag": true }
+        },
+        {
+          "category": "Bakery",
+          "revenue": 78000,
+          "shelfLifeDays": 2,
+          "lossByType": { "theft_external": 250, "theft_internal": 100, "waste_spoilage": 3100, "damage": 200, "admin_error": 150, "supplier_discrepancy": 100 },
+          "riskFactors": { "easCoverage": 0.05, "cctvCoverage": 0.55, "staffingIndex": 0.5, "footfallIndex": 0.8, "highValueFlag": false }
+        }
+      ]
+    },
+    {
+      "storeId": "T-SUP-118",
+      "storeName": "Tesco Superstore — Manchester Piccadilly",
+      "format": "Superstore",
+      "region": "North West",
+      "categories": [
+        {
+          "category": "Fresh Produce",
+          "revenue": 150000,
+          "shelfLifeDays": 4,
+          "lossByType": { "theft_external": 700, "theft_internal": 250, "waste_spoilage": 4300, "damage": 500, "admin_error": 350, "supplier_discrepancy": 250 },
+          "riskFactors": { "easCoverage": 0.1, "cctvCoverage": 0.5, "staffingIndex": 0.4, "footfallIndex": 0.85, "highValueFlag": false }
+        },
+        {
+          "category": "Dairy & Chilled",
+          "revenue": 165000,
+          "shelfLifeDays": 7,
+          "lossByType": { "theft_external": 600, "theft_internal": 200, "waste_spoilage": 3600, "damage": 300, "admin_error": 300, "supplier_discrepancy": 200 },
+          "riskFactors": { "easCoverage": 0.1, "cctvCoverage": 0.5, "staffingIndex": 0.4, "footfallIndex": 0.85, "highValueFlag": false }
+        },
+        {
+          "category": "Frozen",
+          "revenue": 120000,
+          "shelfLifeDays": 180,
+          "lossByType": { "theft_external": 500, "theft_internal": 150, "waste_spoilage": 900, "damage": 700, "admin_error": 250, "supplier_discrepancy": 200 },
+          "riskFactors": { "easCoverage": 0.1, "cctvCoverage": 0.5, "staffingIndex": 0.4, "footfallIndex": 0.75, "highValueFlag": false }
+        },
+        {
+          "category": "Beers, Wines & Spirits",
+          "revenue": 190000,
+          "shelfLifeDays": 365,
+          "lossByType": { "theft_external": 6900, "theft_internal": 1000, "waste_spoilage": 90, "damage": 400, "admin_error": 300, "supplier_discrepancy": 500 },
+          "riskFactors": { "easCoverage": 0.15, "cctvCoverage": 0.55, "staffingIndex": 0.4, "footfallIndex": 0.8, "highValueFlag": true }
+        },
+        {
+          "category": "Health & Beauty",
+          "revenue": 110000,
+          "shelfLifeDays": 540,
+          "lossByType": { "theft_external": 5100, "theft_internal": 800, "waste_spoilage": 60, "damage": 120, "admin_error": 180, "supplier_discrepancy": 120 },
+          "riskFactors": { "easCoverage": 0.2, "cctvCoverage": 0.5, "staffingIndex": 0.4, "footfallIndex": 0.8, "highValueFlag": true }
+        }
+      ]
+    },
+    {
+      "storeId": "T-MET-207",
+      "storeName": "Tesco Metro — Glasgow Central",
+      "format": "Metro",
+      "region": "Scotland",
+      "categories": [
+        {
+          "category": "Fresh Produce",
+          "revenue": 62000,
+          "shelfLifeDays": 3,
+          "lossByType": { "theft_external": 1400, "theft_internal": 300, "waste_spoilage": 2100, "damage": 250, "admin_error": 150, "supplier_discrepancy": 100 },
+          "riskFactors": { "easCoverage": 0.05, "cctvCoverage": 0.4, "staffingIndex": 0.3, "footfallIndex": 0.95, "highValueFlag": false }
+        },
+        {
+          "category": "Bakery",
+          "revenue": 35000,
+          "shelfLifeDays": 2,
+          "lossByType": { "theft_external": 150, "theft_internal": 50, "waste_spoilage": 1800, "damage": 100, "admin_error": 80, "supplier_discrepancy": 60 },
+          "riskFactors": { "easCoverage": 0.05, "cctvCoverage": 0.4, "staffingIndex": 0.3, "footfallIndex": 0.9, "highValueFlag": false }
+        },
+        {
+          "category": "Beers, Wines & Spirits",
+          "revenue": 88000,
+          "shelfLifeDays": 365,
+          "lossByType": { "theft_external": 5600, "theft_internal": 700, "waste_spoilage": 50, "damage": 200, "admin_error": 150, "supplier_discrepancy": 250 },
+          "riskFactors": { "easCoverage": 0.1, "cctvCoverage": 0.45, "staffingIndex": 0.3, "footfallIndex": 0.95, "highValueFlag": true }
+        },
+        {
+          "category": "Health & Beauty",
+          "revenue": 48000,
+          "shelfLifeDays": 540,
+          "lossByType": { "theft_external": 3900, "theft_internal": 500, "waste_spoilage": 30, "damage": 80, "admin_error": 100, "supplier_discrepancy": 80 },
+          "riskFactors": { "easCoverage": 0.1, "cctvCoverage": 0.4, "staffingIndex": 0.3, "footfallIndex": 0.9, "highValueFlag": true }
+        }
+      ]
+    },
+    {
+      "storeId": "T-EXP-355",
+      "storeName": "Tesco Express — Cardiff Bay",
+      "format": "Express",
+      "region": "Wales",
+      "categories": [
+        {
+          "category": "Fresh Produce",
+          "revenue": 28000,
+          "shelfLifeDays": 3,
+          "lossByType": { "theft_external": 950, "theft_internal": 200, "waste_spoilage": 1300, "damage": 120, "admin_error": 90, "supplier_discrepancy": 60 },
+          "riskFactors": { "easCoverage": 0.0, "cctvCoverage": 0.35, "staffingIndex": 0.25, "footfallIndex": 0.8, "highValueFlag": false }
+        },
+        {
+          "category": "Beers, Wines & Spirits",
+          "revenue": 41000,
+          "shelfLifeDays": 365,
+          "lossByType": { "theft_external": 3800, "theft_internal": 400, "waste_spoilage": 20, "damage": 90, "admin_error": 70, "supplier_discrepancy": 90 },
+          "riskFactors": { "easCoverage": 0.05, "cctvCoverage": 0.35, "staffingIndex": 0.25, "footfallIndex": 0.85, "highValueFlag": true }
+        },
+        {
+          "category": "Bakery",
+          "revenue": 16000,
+          "shelfLifeDays": 2,
+          "lossByType": { "theft_external": 100, "theft_internal": 40, "waste_spoilage": 950, "damage": 60, "admin_error": 40, "supplier_discrepancy": 30 },
+          "riskFactors": { "easCoverage": 0.0, "cctvCoverage": 0.3, "staffingIndex": 0.25, "footfallIndex": 0.75, "highValueFlag": false }
+        }
+      ]
+    },
+    {
+      "storeId": "T-EXT-088",
+      "storeName": "Tesco Extra — Leeds White Rose",
+      "format": "Extra",
+      "region": "Yorkshire & Humber",
+      "categories": [
+        {
+          "category": "Fresh Produce",
+          "revenue": 172000,
+          "shelfLifeDays": 4,
+          "lossByType": { "theft_external": 800, "theft_internal": 280, "waste_spoilage": 4700, "damage": 600, "admin_error": 380, "supplier_discrepancy": 280 },
+          "riskFactors": { "easCoverage": 0.1, "cctvCoverage": 0.55, "staffingIndex": 0.45, "footfallIndex": 0.88, "highValueFlag": false }
+        },
+        {
+          "category": "Dairy & Chilled",
+          "revenue": 158000,
+          "shelfLifeDays": 7,
+          "lossByType": { "theft_external": 550, "theft_internal": 180, "waste_spoilage": 3300, "damage": 260, "admin_error": 280, "supplier_discrepancy": 190 },
+          "riskFactors": { "easCoverage": 0.1, "cctvCoverage": 0.55, "staffingIndex": 0.45, "footfallIndex": 0.86, "highValueFlag": false }
+        },
+        {
+          "category": "General Merchandise & Electronics",
+          "revenue": 88000,
+          "shelfLifeDays": 720,
+          "lossByType": { "theft_external": 5200, "theft_internal": 650, "waste_spoilage": 0, "damage": 350, "admin_error": 260, "supplier_discrepancy": 190 },
+          "riskFactors": { "easCoverage": 0.3, "cctvCoverage": 0.65, "staffingIndex": 0.45, "footfallIndex": 0.68, "highValueFlag": true }
+        },
+        {
+          "category": "Baby & Pet",
+          "revenue": 64000,
+          "shelfLifeDays": 400,
+          "lossByType": { "theft_external": 2600, "theft_internal": 350, "waste_spoilage": 40, "damage": 150, "admin_error": 160, "supplier_discrepancy": 110 },
+          "riskFactors": { "easCoverage": 0.15, "cctvCoverage": 0.55, "staffingIndex": 0.45, "footfallIndex": 0.75, "highValueFlag": true }
+        }
+      ]
+    }
+  ],
+  "monthlyTrend": [
+    { "month": "2025-09", "totalLoss": 168400 },
+    { "month": "2025-10", "totalLoss": 171200 },
+    { "month": "2025-11", "totalLoss": 176800 },
+    { "month": "2025-12", "totalLoss": 189500 },
+    { "month": "2026-01", "totalLoss": 179100 },
+    { "month": "2026-02", "totalLoss": 181300 },
+    { "month": "2026-03", "totalLoss": 183900 },
+    { "month": "2026-04", "totalLoss": 186700 },
+    { "month": "2026-05", "totalLoss": 190200 },
+    { "month": "2026-06", "totalLoss": 193800 },
+    { "month": "2026-07", "totalLoss": 197100 },
+    { "month": "2026-08", "totalLoss": 201500 }
+  ]
+}

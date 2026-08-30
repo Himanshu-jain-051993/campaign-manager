@@ -19,6 +19,7 @@ const {
     INTERVENTIONS,
 } = require('./totalLossOptimizer');
 const tescoLossData = require('./tesco_loss_data.json');
+const { parseCSV, analyzeWastage } = require('./wastageAnalyzer');
 
 
 const app = express();
@@ -560,6 +561,22 @@ app.get('/api/loss/forecast', (req, res) => {
         res.json(forecastLossTrend(tescoLossData.monthlyTrend, periodsAhead));
     } catch (error) {
         console.error('Loss Forecast Error:', error);
+        res.status(400).json({ error: error.message });
+    }
+});
+
+// ============================================
+// API: Wastage Data Analysis (descriptive analytics)
+// ============================================
+
+app.post('/api/wastage/analyze', (req, res) => {
+    try {
+        const csvText = (req.body && req.body.csv) || fs.readFileSync(path.join(__dirname, 'mock_wastage_data.csv'), 'utf8');
+        const records = parseCSV(csvText);
+        const analysis = analyzeWastage(records);
+        res.json(analysis);
+    } catch (error) {
+        console.error('Wastage Analyze Error:', error);
         res.status(400).json({ error: error.message });
     }
 });

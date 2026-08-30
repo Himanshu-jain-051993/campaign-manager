@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesco Wastage Analytics</title>
+<meta name="description" content="Descriptive analytics dashboard for Tesco SKU-level wastage data — breakdowns by reason, category, store and SKU, trends, and data-driven observations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-card: #16161f;
+    --surface-1: rgba(255,255,255,0.03);
+    --surface-2: rgba(255,255,255,0.05);
+    --text-primary: #f0f0f5;
+    --text-secondary: #9494a8;
+    --text-tertiary: #6b6b80;
+    --accent-indigo: #6366f1;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --accent-cyan: #06b6d4;
+    --border-subtle: rgba(255,255,255,0.08);
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg-primary); color: var(--text-primary); font-family: 'Inter', system-ui, sans-serif; padding: 32px 20px 80px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header h1 {
+    font-size: 1.7rem; margin: 0 0 4px;
+    background: linear-gradient(135deg, #f59e0b, #f43f5e);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+header p { color: var(--text-secondary); margin: 0 0 24px; font-size: 0.92rem; }
+
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }
+.controls input[type=file] { color: var(--text-secondary); font-size: 0.82rem; }
+button.action {
+    background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--text-primary);
+    padding: 9px 16px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+}
+button.action.primary { background: linear-gradient(135deg, #f59e0b, #f43f5e); border: none; color: #0a0a0f; font-weight: 700; }
+button.action:disabled { opacity: 0.6; cursor: default; }
+.muted { color: var(--text-tertiary); font-size: 0.8rem; }
+.err { color: var(--accent-rose); font-size: 0.85rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 18px; }
+.card .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); margin-bottom: 6px; }
+.card .value { font-size: 1.45rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+
+section { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 22px; }
+section h2 { margin: 0 0 4px; font-size: 1.05rem; }
+section .desc { color: var(--text-secondary); font-size: 0.83rem; margin: 0 0 16px; }
+
+.bars { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 190px 1fr 100px; align-items: center; gap: 10px; font-size: 0.82rem; }
+.bar-track { background: var(--surface-1); border-radius: 6px; height: 10px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #f59e0b, #f43f5e); }
+.bar-row .amt { text-align: right; font-family: 'JetBrains Mono', monospace; color: var(--text-secondary); }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+th { color: var(--text-tertiary); text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.04em; }
+td.num, th.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+.table-scroll { overflow-x: auto; }
+tr:hover td { background: var(--surface-1); }
+
+.obs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.obs-list li { padding: 12px 14px; background: var(--surface-1); border-left: 3px solid var(--accent-amber); border-radius: 8px; font-size: 0.87rem; line-height: 1.4; }
+
+footer { text-align: center; color: var(--text-tertiary); font-size: 0.75rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+    <h1>Tesco Wastage Analytics</h1>
+    <p>Descriptive analytics for SKU-level wastage data — where it happens, why, and what the numbers say. Load the built-in sample or bring your own CSV.</p>
+</header>
+
+<div class="controls">
+    <button class="action primary" id="loadSampleBtn">Load Sample Data</button>
+    <input type="file" id="csvFile" accept=".csv,text/csv">
+    <button class="action" id="analyzeFileBtn">Analyze File</button>
+    <a class="muted" href="mock_wastage_data.csv" download>Download sample CSV (schema reference)</a>
+</div>
+<div id="loadError" class="err"></div>
+
+<div id="dashboard" style="display:none">
+    <div class="cards" id="summaryCards"></div>
+
+    <section>
+        <h2>Key Observations</h2>
+        <p class="desc">Auto-generated from the data — not prescriptive actions, just what the numbers show.</p>
+        <ul class="obs-list" id="observationsList"></ul>
+    </section>
+
+    <section>
+        <h2>Wastage by Reason</h2>
+        <div class="bars" id="reasonBars"></div>
+    </section>
+
+    <section>
+        <h2>Wastage by Category</h2>
+        <div class="bars" id="categoryBars"></div>
+    </section>
+
+    <section>
+        <h2>Wastage by Store</h2>
+        <div class="bars" id="storeBars"></div>
+    </section>
+
+    <section>
+        <h2>Wastage by Shelf-Life Bucket</h2>
+        <p class="desc">Are short shelf-life items driving a disproportionate share of loss?</p>
+        <div class="bars" id="shelfLifeBars"></div>
+    </section>
+
+    <section>
+        <h2>Monthly Trend</h2>
+        <div class="bars" id="trendBars"></div>
+    </section>
+
+    <section>
+        <h2>Top 15 SKUs by Wastage Value</h2>
+        <div class="table-scroll">
+            <table>
+                <thead><tr><th>Product</th><th>Category</th><th>Dominant Reason</th><th class="num">Units</th><th class="num">Value</th></tr></thead>
+                <tbody id="topSkuBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="overDeliverySection" style="display:none">
+        <h2>Ordering vs. Delivery Discrepancy</h2>
+        <p class="desc" id="overDeliveryText"></p>
+    </section>
+</div>
+
+<footer>Descriptive analytics only — no external AI calls, all computed server-side from the CSV you provide.</footer>
+</div>
+
+<script>
+const fmtGBP = (n) => '£' + Number(n).toLocaleString('en-GB', { maximumFractionDigits: 0 });
+const fmtPct = (n) => (Number(n) * 100).toFixed(1) + '%';
+
+function renderBars(containerId, groups, labelFn) {
+    const max = groups.length ? groups[0].value : 1;
+    document.getElementById(containerId).innerHTML = groups.map((g) => `
+        <div class="bar-row">
+            <span>${labelFn ? labelFn(g.key) : g.key}</span>
+            <span class="bar-track"><span class="bar-fill" style="width:${(g.value / max * 100).toFixed(1)}%"></span></span>
+            <span class="amt">${fmtGBP(g.value)} · ${fmtPct(g.pctOfValue)}</span>
+        </div>
+    `).join('');
+}
+
+function renderDashboard(data) {
+    document.getElementById('loadError').textContent = '';
+    document.getElementById('dashboard').style.display = 'block';
+
+    const s = data.summary;
+    document.getElementById('summaryCards').innerHTML = [
+        { label: 'Total Value Wasted', value: fmtGBP(s.totalValueWasted) },
+        { label: 'Total Units Wasted', value: s.totalUnitsWasted.toLocaleString('en-GB') },
+        { label: 'Records', value: s.recordCount.toLocaleString('en-GB') },
+        { label: 'Avg £ / Record', value: fmtGBP(s.avgValuePerRecord) },
+        { label: 'Date Range', value: `${s.dateRange.from || '—'} to ${s.dateRange.to || '—'}` },
+    ].map(c => `<div class="card"><div class="label">${c.label}</div><div class="value">${c.value}</div></div>`).join('');
+
+    document.getElementById('observationsList').innerHTML = data.observations.map(o => `<li>${o}</li>`).join('');
+
+    renderBars('reasonBars', data.byReason);
+    renderBars('categoryBars', data.byCategory);
+    renderBars('storeBars', data.byStore);
+    renderBars('shelfLifeBars', data.shelfLifeBreakdown);
+
+    const maxMonth = Math.max(...data.monthlyTrend.map(m => m.value), 1);
+    document.getElementById('trendBars').innerHTML = data.monthlyTrend.map(m => `
+        <div class="bar-row">
+            <span>${m.month}</span>
+            <span class="bar-track"><span class="bar-fill" style="width:${(m.value / maxMonth * 100).toFixed(1)}%"></span></span>
+            <span class="amt">${fmtGBP(m.value)}</span>
+        </div>
+    `).join('');
+
+    document.getElementById('topSkuBody').innerHTML = data.topSkus.map(sk => `
+        <tr>
+            <td>${sk.productName}</td>
+            <td>${sk.category || '—'}</td>
+            <td>${sk.dominantReason || '—'}</td>
+            <td class="num">${sk.units.toLocaleString('en-GB')}</td>
+            <td class="num">${fmtGBP(sk.value)}</td>
+        </tr>
+    `).join('');
+
+    const odSection = document.getElementById('overDeliverySection');
+    if (data.overDeliveryInsight) {
+        odSection.style.display = 'block';
+        const od = data.overDeliveryInsight;
+        document.getElementById('overDeliveryText').textContent =
+            `Across ${od.sampleSize.toLocaleString('en-GB')} records with order/delivery data, average delivery ran ${(od.avgOverDeliveryPct * 100).toFixed(1)}% ${od.avgOverDeliveryPct >= 0 ? 'over' : 'under'} the ordered quantity. Correlation between over-delivery and wastage value: r = ${od.correlation} ` +
+            (Math.abs(od.correlation) > 0.2 ? '(a meaningful relationship worth investigating).' : '(weak — over-delivery alone doesn\'t explain most of the variation in this dataset).');
+    } else {
+        odSection.style.display = 'none';
+    }
+}
+
+async function loadSample() {
+    const btn = document.getElementById('loadSampleBtn');
+    btn.disabled = true;
+    try {
+        const res = await fetch('/api/wastage/analyze', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to load sample data.');
+        renderDashboard(data);
+    } catch (e) {
+        document.getElementById('loadError').textContent = e.message;
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function analyzeFile() {
+    const fileInput = document.getElementById('csvFile');
+    const errBox = document.getElementById('loadError');
+    errBox.textContent = '';
+    const file = fileInput.files[0];
+    if (!file) {
+        errBox.textContent = 'Choose a CSV file first.';
+        return;
+    }
+    const btn = document.getElementById('analyzeFileBtn');
+    btn.disabled = true;
+    try {
+        const csvText = await file.text();
+        const res = await fetch('/api/wastage/analyze', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ csv: csvText }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Analysis failed.');
+        renderDashboard(data);
+    } catch (e) {
+        errBox.textContent = e.message;
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+document.getElementById('loadSampleBtn').addEventListener('click', loadSample);
+document.getElementById('analyzeFileBtn').addEventListener('click', analyzeFile);
+loadSample();
+</script>
+</body>
+</html>
